@@ -279,6 +279,8 @@ def initialize(self):
 **Solution:** Switched to HTTP for local development, suppressed SSL warnings  
 **Lesson:** Local development environments often require different security configurations
 
+**Note:** GitHub Copilot's initial instructions defaulted to the standard/local Cosmos DB emulator rather than the vNext (Linux) emulator. Future instruction sets should explicitly reference the vNext emulator documentation to avoid environment mismatches: https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux
+
 ### Challenge 2: Template Caching Issues
 **Problem:** Undefined `moment()` function causing template errors  
 **Solution:** Created custom Flask template filter for cache-busting  
