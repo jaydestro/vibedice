@@ -371,4 +371,14 @@ The VibeNames project demonstrates the effectiveness of AI-assisted development 
 
 ---
 
+## 🔎 Findings
+
+This approach was better and could likely be completed within time, but the following refinements are required to ensure smooth development and demos:
+
+1. **Emulator first:** Be certain to mention the correct emulator (Cosmos DB vNext Linux emulator) and start it first — it runs in Docker and can take a bit of time to initialize. Include the official docs in the instructions: https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux
+2. **SSL handling:** Make sure any guidance on disabling SSL is explicit and justified as a local/demo-only measure, or provide a clear method in the instructions to configure SSL for demo environments so the demo remains secure and reproducible.
+3. **Faster model investigation:** Find and evaluate whether a faster model or workflow exists (faster emulator, warmed/prebuilt containers, or alternative tooling) to reduce iteration time during development and demos.
+
+---
+
 *This retrospective serves as a template for future Azure Cosmos DB Flask applications and demonstrates best practices for AI-assisted full-stack development.*
