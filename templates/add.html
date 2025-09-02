@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Add Name - VibeNames{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title mb-0">
+                    <i class="bi bi-plus-circle"></i> Add New Name
+                </h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('name_routes.add_name') }}" novalidate>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="name" name="name" 
+                               placeholder="Enter a name" required autofocus
+                               value="{{ request.form.get('name', '') }}">
+                        <div class="invalid-feedback">
+                            Please provide a valid name.
+                        </div>
+                        <div class="form-text">
+                            Enter the name you want to add to the list.
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('name_routes.index') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Add Name
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Quick Tips -->
+        <div class="mt-4">
+            <div class="card border-info">
+                <div class="card-body">
+                    <h6 class="card-title text-info">
+                        <i class="bi bi-lightbulb"></i> Tips
+                    </h6>
+                    <ul class="small mb-0">
+                        <li>Names are stored securely in Azure Cosmos DB</li>
+                        <li>You can edit or delete names later from the main list</li>
+                        <li>Use the search feature to quickly find specific names</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Form validation
+(function() {
+    'use strict';
+    
+    const form = document.querySelector('form');
+    const nameInput = document.getElementById('name');
+    
+    form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        
+        form.classList.add('was-validated');
+    });
+    
+    // Real-time validation feedback
+    nameInput.addEventListener('input', function() {
+        const value = this.value.trim();
+        if (value.length > 0) {
+            this.classList.remove('is-invalid');
+            this.classList.add('is-valid');
+        } else {
+            this.classList.remove('is-valid');
+            this.classList.add('is-invalid');
+        }
+    });
+    
+    // Auto-focus and select text if there's existing value
+    if (nameInput.value.trim()) {
+        nameInput.select();
+    }
+})();
+</script>
+{% endblock %}

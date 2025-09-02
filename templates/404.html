@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found - VibeNames{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <div class="mb-4">
+        <i class="bi bi-exclamation-triangle display-1 text-warning"></i>
+    </div>
+    <h1 class="display-4">404</h1>
+    <h2 class="mb-3">Page Not Found</h2>
+    <p class="text-muted mb-4">Sorry, the page you're looking for doesn't exist.</p>
+    <div class="d-flex gap-2 justify-content-center">
+        <a href="{{ url_for('name_routes.index') }}" class="btn btn-primary">
+            <i class="bi bi-house"></i> Go Home
+        </a>
+        <a href="{{ url_for('name_routes.add_name') }}" class="btn btn-outline-primary">
+            <i class="bi bi-plus-circle"></i> Add Name
+        </a>
+    </div>
+</div>
+{% endblock %}
